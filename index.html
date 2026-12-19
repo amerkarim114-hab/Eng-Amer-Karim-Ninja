@@ -239,7 +239,16 @@ function damage(fall,e){
   if(invuln>0 && !fall) return;
   G.hp--; invuln=70; SFX.hit(); puff(player.x+10,player.y+16,'#ff5470');
   if(G.hp<=0){ G.state='lose'; SFX.lose(); showOverlay('خسرت','خلصت القلوب. جرّب تاني — النقاط النهائية '+G.score+'.','حاول تاني'); return; }
-  if(fall){ const L=LEVELS[G.level]; player.x=Math.max(30,Math.min(player.x-120,L.gate.x-600)); player.y=200; player.vx=0; player.vy=0; }
+  if(fall){
+    const L=LEVELS[G.level];
+    let best=null;
+    for(const pl of L.plats){
+      if(pl.w<60) continue;
+      if(pl.x+pl.w/2 < player.x+40 && (!best || pl.x+pl.w/2 > best.x+best.w/2)) best=pl;
+    }
+    if(!best) best=L.plats[0];
+    player.x=best.x+Math.min(best.w*0.5,40); player.y=best.y-PH-6; player.vx=0; player.vy=0;
+  }
   else if(e){ player.vx = player.x<e.x ? -5 : 5; player.vy=-6; }
   updHUD();
 }
