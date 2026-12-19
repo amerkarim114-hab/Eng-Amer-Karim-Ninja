@@ -236,7 +236,7 @@ function updatePlay(){
   }
 }
 function damage(fall,e){
-  if(invuln>0 && !fall) return;
+  if(invuln>0) return;
   G.hp--; invuln=70; SFX.hit(); puff(player.x+10,player.y+16,'#ff5470');
   if(G.hp<=0){ G.state='lose'; SFX.lose(); showOverlay('خسرت','خلصت القلوب. جرّب تاني — النقاط النهائية '+G.score+'.','حاول تاني'); return; }
   if(fall){
